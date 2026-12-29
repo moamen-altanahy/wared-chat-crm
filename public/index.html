@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wared - a chat enquiry becomes a CRM record | Moamen Altanahy</title>
+<meta name="description" content="A Telegram, WhatsApp or web enquiry becomes a CRM record: classified, scored, staged, and answered automatically in the language it was written in.">
+<meta property="og:title" content="Wared - a chat enquiry becomes a CRM record">
+<meta property="og:description" content="Send a message, watch the lead appear, the reply go out, and the stage change by the rules.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/">Wared <span class="sub">وارد</span></a>
+    <nav class="nav">
+      <a href="#chat" data-t="nav_chat">Chat</a>
+      <a href="#crm" data-t="nav_crm">CRM</a>
+      <a href="#channels" data-t="nav_channels">Channels</a>
+      <a href="/case-study" data-t="nav_case">Case study</a>
+      <a href="/docs" target="_blank" rel="noopener">API</a>
+      <button id="lang" class="lang" type="button">العربية</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kick" data-t="kick">Enquiry to CRM automation</p>
+    <h1 data-t="h1">An enquiry arrives on Telegram, WhatsApp or the website. It becomes a lead, a score, a stage, and an answer in the language it was written in.</h1>
+    <p class="lede" data-t="lede">Type in the box below and you are using the live pipeline: the message is classified, a CRM record is created or updated, the reply is composed from his real profile and portfolio, and the lead is staged by rules you can read in the code. Six sample enquiries from three channels are already in the table.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="chat" class="panel">
+    <div class="panel-head">
+      <h2 data-t="chat_h">Talk to it</h2>
+      <p class="muted" data-t="chat_p">Write in Arabic or English. The reply you get back is the same one a real enquiry would receive.</p>
+    </div>
+    <div class="inbox-grid">
+      <div>
+        <div class="chat" id="chatlog"></div>
+        <div class="chat-row">
+          <input id="chatinput" type="text" placeholder="I need bookkeeping for my shop, how much?">
+          <button class="btn" id="chatsend" type="button" data-t="send">Send</button>
+        </div>
+        <p class="muted tiny" data-t="chat_note">Each message here creates or updates a real record in the CRM on the right.</p>
+      </div>
+      <div class="result" id="classification">
+        <p class="muted empty" data-t="cls_empty">Send a message and the classification appears here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="crm" class="panel">
+    <div class="panel-head">
+      <h2 data-t="crm_h">The CRM</h2>
+      <p class="muted" data-t="crm_p">Every enquiry, its score and its stage. Click a row to see the conversation and change the stage.</p>
+    </div>
+    <div class="table-scroll"><table id="lead-table"></table></div>
+    <div id="lead-detail"></div>
+  </section>
+
+  <section id="channels" class="panel">
+    <div class="panel-head">
+      <h2 data-t="ch_h">The same enquiry, three ways in</h2>
+      <p class="muted" data-t="ch_p">One normaliser, three adapters. These are the payload shapes each provider posts, and they are what the tests assert.</p>
+    </div>
+    <div class="codes">
+      <div><h4>Telegram</h4><pre>POST /api/webhook/telegram
+{"message": {"message_id": 11,
+  "chat": {"id": 8812001},
+  "from": {"first_name": "Hala"},
+  "text": "محتاجة مسك دفاتر، كام السعر؟"}}</pre></div>
+      <div><h4>WhatsApp Cloud API</h4><pre>POST /api/webhook/whatsapp
+{"entry": [{"changes": [{"value": {
+  "messages": [{"from": "201001234567",
+    "type": "text", "text": {"body": "need a stock system"}}],
+  "contacts": [{"profile": {"name": "Ahmed"}}]}}]}]}</pre></div>
+      <div><h4>Web widget</h4><pre>POST /api/chat
+{"session_id": "visitor-9911",
+ "name": "Karim",
+ "message": "We need orders and inventory connected"}</pre></div>
+    </div>
+  </section>
+
+  <section class="panel honest">
+    <h2 data-t="honest_h">What is real here, and what is not</h2>
+    <ul>
+      <li data-t="honest_1">The web channel is fully live: the box above writes to the same PostgreSQL the table reads.</li>
+      <li data-t="honest_2">The Telegram and WhatsApp adapters accept their real payload shapes and are covered by tests, but sending needs a bot token (Telegram) or a verified WhatsApp Business number. Without them the reply is stored with the delivery state queued in the app, and it is never pretended to have been sent.</li>
+      <li data-t="honest_3">Classification is rules, not a language model: keywords, language detection, a score and a stage. Every rule is in app/classify.py and has a test.</li>
+      <li data-t="honest_4">The six sample enquiries are invented. The reply quotes only what the portfolio already says: no price, no availability, no client is invented.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span data-t="foot_built">Built by</span> Moamen Altanahy · <a href="https://github.com/moamen-altanahy/wared-chat-crm">GitHub</a> · <a href="/docs">API</a> · <a href="/case-study">Case study</a> · <a href="/api/export.csv">Export CSV</a></p>
+  </div>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
