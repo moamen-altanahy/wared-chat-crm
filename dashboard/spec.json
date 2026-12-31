@@ -1,0 +1,30 @@
+{
+  "slug": "wared-chat-crm",
+  "title": {"en": "Wared: twelve messages, six enquiries, one pipeline", "ar": "وارد: 12 رسالة و6 استفسارات ومسار واحد"},
+  "sub": {"en": "The conversations the CRM holds today, by channel and by direction, with the enquiries they belong to. Six leads is what the database holds, so the page says six.", "ar": "المحادثات اللي الـCRM شايلها دلوقتي، بالقناة والاتجاه، والاستفسارات اللي بتنتمي لها. الداتابيز فيها 6 استفسارات بس، فالصفحة بتقول ستة."},
+  "fact": "messages.csv",
+  "measure": "__count__",
+  "measure_label": {"en": "messages", "ar": "رسالة"},
+  "date_key": "created_at",
+  "series_by": "date",
+  "series_label": {"en": "messages by day", "ar": "الرسائل باليوم"},
+  "bars": {"dim": "channel", "value": "__count__", "top": 8},
+  "bars_label": {"en": "messages by channel", "ar": "الرسائل بالقناة"},
+  "slices": {"col": "direction", "value": "__count__"},
+  "slices_label": {"en": "in against out", "ar": "وارد مقابل صادر"},
+  "kpis": [
+    {"kind": "count", "of": "id", "label": {"en": "messages", "ar": "رسالة"}},
+    {"kind": "count", "of": "lead_id", "label": {"en": "enquiries", "ar": "استفسار"}},
+    {"kind": "count", "of": "channel", "label": {"en": "channels", "ar": "قناة"}},
+    {"kind": "count", "of": "created_at", "label": {"en": "days with traffic", "ar": "يوم فيه حركة"}}
+  ],
+  "table": {"cols": ["created_at", "lead_id", "channel", "direction", "body"], "sort": "created_at", "n": 8},
+  "labels": {
+    "created_at": {"en": "when", "ar": "الوقت"},
+    "lead_id": {"en": "enquiry", "ar": "الاستفسار"},
+    "channel": {"en": "channel", "ar": "القناة"},
+    "direction": {"en": "direction", "ar": "الاتجاه"},
+    "body": {"en": "what was said", "ar": "اللي اتقال"}
+  },
+  "foot": {"en": "", "ar": ""}
+}
