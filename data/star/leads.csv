@@ -1,0 +1,7 @@
+id,channel,handle,handle_key,name,company,language,intent,service,budget_hint,stage,score,first_seen,last_seen,message_count,replied_at
+lead_edc5d90085444bfd,telegram,tg:8812001,tg:8812001,Hala Mansour,,ar,pricing,accounting,,qualified,60,2026-12-31T20:18:47+00:00,2026-12-31T20:18:47+00:00,1,2026-12-31T20:18:47+00:00
+lead_0ce5dc3f99434b67,whatsapp,wa:201001234567,wa:201001234567,Ahmed Zaki,,en,pricing,erp,,qualified,60,2026-12-31T20:18:47+00:00,2026-12-31T20:18:47+00:00,1,2026-12-31T20:18:47+00:00
+lead_139ebe6eb75b4817,web,web:visitor-4417,web:visitor-4417,Nour,,ar,timeline,data,,qualified,55,2026-12-31T20:18:47+00:00,2026-12-31T20:18:47+00:00,1,2026-12-31T20:18:47+00:00
+lead_b116e69014f64115,web,web:visitor-9911,web:visitor-9911,Karim Adel,,en,pricing,erp,15000 EGP,qualified,80,2026-12-31T20:18:48+00:00,2026-12-31T20:18:48+00:00,1,2026-12-31T20:18:48+00:00
+lead_ae78ada5e1c44a9c,telegram,tg:7712390,tg:7712390,Mahmoud,,ar,general,accounting,,new,40,2026-12-31T20:18:48+00:00,2026-12-31T20:18:48+00:00,1,2026-12-31T20:18:48+00:00
+lead_034c2915af02461f,whatsapp,wa:201112223334,wa:201112223334,Sara,,en,general,web,,new,40,2026-12-31T20:18:48+00:00,2026-12-31T20:18:48+00:00,1,2026-12-31T20:18:48+00:00

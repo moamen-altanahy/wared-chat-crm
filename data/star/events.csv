@@ -1,0 +1,13 @@
+id,lead_id,kind,detail,created_at
+ev_1b2167f46ebc44c1,lead_edc5d90085444bfd,lead_created,first message on telegram,2026-12-31T20:18:47+00:00
+ev_4f2e600303fb4f3a,lead_edc5d90085444bfd,reply_queued_in_app,automatic reply to tg:8812001,2026-12-31T20:18:47+00:00
+ev_a86a7673ba004aea,lead_0ce5dc3f99434b67,lead_created,first message on whatsapp,2026-12-31T20:18:47+00:00
+ev_9f13517bb9674347,lead_0ce5dc3f99434b67,reply_queued_in_app,automatic reply to wa:201001234567,2026-12-31T20:18:47+00:00
+ev_03c81ea988d94ad3,lead_139ebe6eb75b4817,lead_created,first message on web,2026-12-31T20:18:47+00:00
+ev_0a04e8e7298848e5,lead_139ebe6eb75b4817,reply_queued_in_app,automatic reply to web:visitor-4417,2026-12-31T20:18:47+00:00
+ev_2c9c8d9b24a74e17,lead_b116e69014f64115,lead_created,first message on web,2026-12-31T20:18:48+00:00
+ev_fda87befb5b946e5,lead_b116e69014f64115,reply_queued_in_app,automatic reply to web:visitor-9911,2026-12-31T20:18:48+00:00
+ev_2d801ec7e4974416,lead_ae78ada5e1c44a9c,lead_created,first message on telegram,2026-12-31T20:18:48+00:00
+ev_9089590d2ad34b6e,lead_ae78ada5e1c44a9c,reply_queued_in_app,automatic reply to tg:7712390,2026-12-31T20:18:48+00:00
+ev_4b12cc5482c243e3,lead_034c2915af02461f,lead_created,first message on whatsapp,2026-12-31T20:18:48+00:00
+ev_42d79e553f934f39,lead_034c2915af02461f,reply_queued_in_app,automatic reply to wa:201112223334,2026-12-31T20:18:48+00:00

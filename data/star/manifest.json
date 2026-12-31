@@ -1,0 +1,48 @@
+{
+  "events": {
+    "source_table": "events",
+    "rows": 12,
+    "columns": [
+      "id",
+      "lead_id",
+      "kind",
+      "detail",
+      "created_at"
+    ]
+  },
+  "leads": {
+    "source_table": "leads",
+    "rows": 6,
+    "columns": [
+      "id",
+      "channel",
+      "handle",
+      "handle_key",
+      "name",
+      "company",
+      "language",
+      "intent",
+      "service",
+      "budget_hint",
+      "stage",
+      "score",
+      "first_seen",
+      "last_seen",
+      "message_count",
+      "replied_at"
+    ]
+  },
+  "messages": {
+    "source_table": "messages",
+    "rows": 12,
+    "columns": [
+      "id",
+      "lead_id",
+      "direction",
+      "channel",
+      "body",
+      "created_at",
+      "external_ref"
+    ]
+  }
+}
