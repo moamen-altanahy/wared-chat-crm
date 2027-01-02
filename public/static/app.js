@@ -19,6 +19,8 @@
       s_leads: "leads recorded", s_replied: "answered automatically", s_qualified: "qualified", s_msgs: "messages stored",
       send: "Send", you: "You", bot: "Automatic reply",
       cls_h: "What the pipeline decided", cls_lang: "Language", cls_service: "Service", cls_intent: "Intent", cls_score: "Score", cls_stage: "Stage", cls_delivery: "Delivery",
+      stage_new: "new", stage_qualified: "qualified", stage_needs_info: "needs info",
+      stage_contacted: "contacted", stage_won: "won", stage_lost: "lost", stage_spam: "spam",
       col_name: "Lead", col_channel: "Channel", col_service: "Service", col_intent: "Intent", col_stage: "Stage", col_score: "Score", col_msgs: "Msgs",
       detail_h: "Conversation", stage_actions: "Move to", events: "Activity",
       err: "Something went wrong", sending: "sending…"
@@ -42,6 +44,8 @@
       s_leads: "عميل مسجّل", s_replied: "اتردّ عليه آليًا", s_qualified: "مؤهل", s_msgs: "رسالة متخزنة",
       send: "ابعت", you: "أنت", bot: "رد آلي",
       cls_h: "المسار قرر إيه", cls_lang: "اللغة", cls_service: "الخدمة", cls_intent: "النية", cls_score: "التقييم", cls_stage: "المرحلة", cls_delivery: "التسليم",
+      stage_new: "جديدة", stage_qualified: "مؤهّلة", stage_needs_info: "محتاجة بيانات",
+      stage_contacted: "تم التواصل", stage_won: "مكسب", stage_lost: "خسارة", stage_spam: "سبام",
       col_name: "العميل", col_channel: "القناة", col_service: "الخدمة", col_intent: "النية", col_stage: "المرحلة", col_score: "التقييم", col_msgs: "رسائل",
       detail_h: "المحادثة", stage_actions: "انقله لـ", events: "النشاط",
       err: "حصل خطأ", sending: "بيبعت…"
@@ -50,6 +54,7 @@
   var lang = "en";
   try { var s = localStorage.getItem("wared_lang"); if (s === "ar" || s === "en") lang = s; } catch (e) {}
   var q = new URLSearchParams(location.search).get("lang"); if (q === "ar" || q === "en") lang = q;
+  function st(v) { var k = "stage_" + v; return T[lang][k] || v; }
   function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function api(path, opts) {
@@ -92,7 +97,7 @@
     box.appendChild(el("div", "verdict posted", t("cls_h")));
     var tb = el("table");
     [["cls_lang", r.language], ["cls_service", r.service || "—"], ["cls_intent", r.intent],
-     ["cls_score", r.score], ["cls_stage", r.stage], ["cls_delivery", d.reply.delivery]].forEach(function (row) {
+     ["cls_score", r.score], ["cls_stage", st(r.stage)], ["cls_delivery", d.reply.delivery]].forEach(function (row) {
       var tr = el("tr");
       tr.appendChild(el("th", null, t(row[0])));
       tr.appendChild(el("td", null, row[1]));
@@ -138,7 +143,7 @@
       tr.appendChild(el("td", null, l.service || "—"));
       tr.appendChild(el("td", null, l.intent));
       var st = el("td");
-      st.appendChild(el("span", "stage " + l.stage, l.stage));
+      st.appendChild(el("span", "stage " + l.stage, st(l.stage)));
       tr.appendChild(st);
       tr.appendChild(el("td", "score", l.score));
       tr.appendChild(el("td", null, l.message_count));
@@ -152,7 +157,7 @@
       var box = document.getElementById("lead-detail");
       box.innerHTML = "";
       var card = el("div", "detail-card");
-      card.appendChild(el("h3", null, (d.lead.name || d.lead.handle) + " · " + d.lead.stage + " · " + d.lead.score));
+      card.appendChild(el("h3", null, (d.lead.name || d.lead.handle) + " · " + st(d.lead.stage) + " · " + d.lead.score));
       d.messages.forEach(function (m) {
         var b = el("div", "msg " + m.direction, (m.direction === "in" ? "→ " : "← ") + m.body);
         card.appendChild(b);
